@@ -229,8 +229,8 @@
   file-style = bold
   hunk-header-decoration-style = none
 
-  # Don't let very long lines wreck side-by-side
-  wrap-max-lines = 2
+  # Allow unlimited line wrapping
+  wrap-max-lines = 0
 
   # Side-by-side separator
   zero-style = syntax
