@@ -234,3 +234,6 @@
 
   # Keep unchanged lines syntax highlighted
   zero-style = syntax
+
+[init]
+  defaultBranch = main
