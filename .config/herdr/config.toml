@@ -34,7 +34,7 @@ auto_switch = false
 [ui]
 window_title = "{hostname}: {workspace}"
 
-tab_bar_right = [{ type = "zoom" }, { type = "hostname" }, { type = "command", command = "basename \"$HERDR_ACTIVE_PANE_CWD\"", interval_seconds = 2 }, { type = "datetime", format = "%H:%M" }]
+tab_bar_right = [{ type = "zoom" }, { type = "command", command = "~/.config/herdr/scripts/now-playing.sh", interval_seconds = 3 }, { type = "hostname" }, { type = "command", command = "basename \"$HERDR_ACTIVE_PANE_CWD\"", interval_seconds = 2 }, { type = "datetime", format = "%H:%M" }]
 tab_bar_right_separator = " · "
 
 # Windows/tabs are now the primary organizational unit.
@@ -253,11 +253,9 @@ help = "prefix+?"
 
 [[keys.command]]
 key = "prefix+t"
-type = "pane"
-command = "exec \"${SHELL:-sh}\""
-description = "open scratch terminal"
-# width = "80%"
-# height = "80%"
+type = "shell"
+command = "bash ~/.config/herdr/scripts/scratch.sh"
+description = "open or focus scratch terminal"
 
 # =============================================================================
 # Intentionally omitted from the initial migration
