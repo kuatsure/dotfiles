@@ -232,5 +232,5 @@
   # Allow unlimited line wrapping
   wrap-max-lines = 0
 
-  # Side-by-side separator
+  # Keep unchanged lines syntax highlighted
   zero-style = syntax
