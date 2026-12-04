@@ -109,7 +109,7 @@
 
   # Remove branches that have already been merged with master
   # a.k.a. ‘delete merged’
-  dm = "!git branch --merged | grep -v '\\*' | xargs -n 1 git branch -d"
+  dm = "!git branch --merged | grep -v '\\*' | xargs -r -n 1 git branch -d"
 
   # Track branch
   tr = "!tr() { git branch --set-upstream-to=origin/$1 $1; }; tr"
