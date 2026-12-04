@@ -36,7 +36,7 @@ fi
 
 # List all files colorized in long format
 # alias l="ls -lF ${colorflag}"
-alias l="eza --long --no-user --time-style=long-iso --total-size -a --grid --group-directories-first -o"
+alias l="eza --long --all --no-user --no-filesize --group-directories-first --git"
 
 # List all files colorized in long format, including dot files
 alias la="ls -laF ${colorflag}"
