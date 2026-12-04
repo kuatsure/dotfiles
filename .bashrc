@@ -171,3 +171,11 @@ eval "$(fzf --bash)"
 eval "$(zoxide init bash)"
 eval "$(mise activate bash)"
 eval "$(atuin init bash)"
+
+# pnpm
+export PNPM_HOME="$HOME/.local/share/pnpm"
+case ":$PATH:" in
+":$PNPM_HOME/bin:"*) ;;
+*) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
