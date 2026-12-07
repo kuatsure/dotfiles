@@ -1,0 +1,39 @@
+# GNU Stow default exclusions
+
+RCS
+.+,v
+
+CVS
+\.\#.+
+\.cvsignore
+
+\.svn
+_darcs
+\.hg
+
+\.git
+\.gitignore
+\.gitmodules
+
+.+~
+\#.*\#
+
+^/README.*
+^/LICENSE.*
+^/COPYING
+
+# Deployment boundaries
+
+^/\.config$
+
+# Repository metadata
+
+^/\.gitattributes$
+
+# Deployment scripts
+
+^/bootstrap\.sh$
+
+# Repository-specific configuration
+
+^/opencode\.json$
