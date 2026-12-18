@@ -176,6 +176,8 @@ switch_tab = "prefix+1..9"
 # Herdr handles confirmation through ui.confirm_close.
 close_tab = "prefix+shift+c"
 
+last_pane = "prefix+~"
+
 # ---------------------------------------------------------------------------
 # IMPORTANT RESERVED KEY
 #
