@@ -105,14 +105,6 @@ rows = [
 resume_agents_on_restore = true
 
 # =============================================================================
-# Worktrees
-# =============================================================================
-
-[worktrees]
-# Keep Herdr-managed worktrees out of the main checkout tree.
-directory = "~/.herdr/worktrees"
-
-# =============================================================================
 # Keybindings
 #
 # Main rule:

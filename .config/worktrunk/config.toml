@@ -429,3 +429,6 @@ verify = true
 stage = "none"
 
 [projects]
+
+[post-switch]
+herdr = 'herdr worktree open --cwd "{{ worktree_path }}" --path "{{ worktree_path }}"'
