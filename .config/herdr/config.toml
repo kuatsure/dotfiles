@@ -313,3 +313,6 @@ description = "open or focus scratch terminal"
 #
 # Tokyo Night + Herdr's native tab/sidebar UI replaces the custom tmux status
 # plumbing rather than translating it character-for-character.
+
+[experimental]
+pane_history = true
