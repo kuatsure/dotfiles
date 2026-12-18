@@ -268,14 +268,12 @@ search_mode = "fuzzy"
 # strategy = "auto"
 
 [daemon]
-enabled = false
-autostart = false
 ## Enables using the daemon to sync.
-# enabled = false
+enabled = false
 
 ## Automatically start and manage the daemon when needed.
 ## Not compatible with `systemd_socket = true`.
-# autostart = false
+autostart = false
 
 ## How often the daemon should sync in seconds
 # sync_frequency = 300
