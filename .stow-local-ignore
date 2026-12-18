@@ -37,3 +37,9 @@ _darcs
 # Repository-specific configuration
 
 ^/opencode\.json$
+
+# Machine-local configuration
+
+^/\.extra$
+^/\.path$
+^/\.gitconfig\.local$
