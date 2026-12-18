@@ -175,7 +175,10 @@ switch_tab = "prefix+1..9"
 # Herdr handles confirmation through ui.confirm_close.
 close_tab = "prefix+shift+c"
 
-last_pane = "prefix+~"
+last_pane = "prefix+b"
+resize_mode = ""
+settings = "prefix+shift+s"
+toggle_sidebar = "prefix+i"
 
 # ---------------------------------------------------------------------------
 # IMPORTANT RESERVED KEY
