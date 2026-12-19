@@ -95,9 +95,15 @@ $sudo\
 $cmd_duration
 """
 
+[username]
+show_always = false
+format = "[$user]($style) on "
+style_user = "bold yellow"
+style_root = "bold red"
+
 [hostname]
 ssh_only = true
-format = "[$hostname]($style) "
+format = "[$hostname]($style) @ "
 style = "bold red"
 
 [character]
