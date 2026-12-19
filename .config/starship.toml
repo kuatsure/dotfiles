@@ -17,18 +17,7 @@ $git_status\
 $hg_branch\
 $pijul_channel\
 $docker_context\
-$line_break\
-$jobs\
-$battery\
-$time\
-$status\
-$os\
-$container\
-$netns\
-$shell\
-$character"""
-
-right_format = """
+$fill\
 $package\
 $c\
 $cmake\
@@ -92,8 +81,23 @@ $mise\
 $crystal\
 $custom\
 $sudo\
-$cmd_duration
-"""
+$cmd_duration\
+$line_break\
+$jobs\
+$battery\
+$time\
+$status\
+$os\
+$container\
+$netns\
+$shell\
+$character"""
+
+right_format = ""
+
+[fill]
+symbol = "·"
+style = "dimmed bright-black"
 
 [username]
 show_always = false
