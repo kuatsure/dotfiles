@@ -98,6 +98,7 @@ $shell\
 $character"""
 
 right_format = ""
+continuation_prompt = "[·](dimmed bright-black) "
 
 [fill]
 symbol = "·"
