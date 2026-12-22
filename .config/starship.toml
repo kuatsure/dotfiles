@@ -1,3 +1,5 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
 format = """
 $username\
 $hostname\
@@ -15,11 +17,13 @@ $git_state\
 $git_metrics\
 $git_status\
 $hg_branch\
+$jj_bookmark\
 $pijul_channel\
 $docker_context\
 $fill\
 $package\
 (via \
+$buf\
 $bun\
 $c\
 $cpp\
@@ -34,20 +38,24 @@ $elixir\
 $elm\
 $erlang\
 $fennel\
+$fortran\
 $gleam\
 $golang\
+$gradle\
 $haskell\
 $haxe\
 $helm\
 $java\
 $julia\
 $kotlin\
-$gradle\
 $lua\
+$maven\
 $meson\
+$mojo\
 $nim\
 $nodejs\
 $ocaml\
+$odin\
 $opa\
 $perl\
 $php\
@@ -56,8 +64,8 @@ $purescript\
 $python\
 $quarto\
 $raku\
-$rlang\
 $red\
+$rlang\
 $ruby\
 $rust\
 $scala\
@@ -65,14 +73,15 @@ $solidity\
 $swift\
 $terraform\
 $typst\
-$vlang\
 $vagrant\
+$vlang\
+$xmake\
 $zig\
-$buf\
 )\
 $guix_shell\
 $nix_shell\
 $conda\
+$pixi\
 $spack\
 $memory_usage\
 $aws\
@@ -111,6 +120,7 @@ style_root = "bold red"
 
 [hostname]
 ssh_only = true
+ssh_symbol = " "
 format = "[$hostname]($style) @ "
 style = "bold red"
 
@@ -118,6 +128,14 @@ style = "bold red"
 success_symbol = "[>](bold green)"
 error_symbol = "[x](bold red)"
 vimcmd_symbol = "[<](bold green)"
+
+[directory]
+truncate_to_repo = false
+truncation_length = 0
+read_only = " ro"
+
+[git_branch]
+symbol = ""
 
 [git_commit]
 tag_symbol = " tag "
@@ -130,43 +148,50 @@ renamed = "r"
 deleted = "x"
 
 [aws]
-symbol = "aws "
+symbol = " "
 
 [azure]
-symbol = "az "
+symbol = " "
+
+[battery]
+full_symbol = "󰁹 "
+charging_symbol = "󰂄 "
+discharging_symbol = "󰂃 "
+unknown_symbol = "󰂑 "
+empty_symbol = "󰂎 "
 
 [buf]
-symbol = "buf "
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [bun]
-symbol = "bun "
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [c]
-symbol = "C "
+symbol = " "
 format = "[$symbol($version(-$name) )]($style)"
 
 [cpp]
-symbol = "C++ "
+symbol = " "
 format = "[$symbol($version(-$name) )]($style)"
 
+[cmake]
+symbol = " "
+format = "[$symbol($version )]($style)"
+
 [cobol]
-symbol = "cobol "
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [conda]
-symbol = "conda "
+symbol = " "
 
 [container]
-symbol = "container "
+symbol = " "
 
 [crystal]
-symbol = "cr "
-format = "[$symbol($version )]($style)"
-
-[cmake]
-symbol = "cmake "
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [daml]
@@ -174,204 +199,238 @@ symbol = "daml "
 format = "[$symbol($version )]($style)"
 
 [dart]
-symbol = "dart "
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [deno]
-symbol = "deno "
+symbol = " "
 format = "[$symbol($version )]($style)"
 
-[dotnet]
-symbol = ".NET "
-format = "[$symbol($version )]($style)"
-
-[directory]
-truncate_to_repo = false
-truncation_length = 0
-read_only = " ro"
+[direnv]
+symbol = " "
 
 [docker_context]
-symbol = "docker "
+symbol = " "
+
+[dotnet]
+symbol = " "
+format = "[$symbol($version )]($style)"
 
 [elixir]
-symbol = "exs "
-format = "[$symbol($version \\(OTP $otp_version\\) )]($style)"
+symbol = " "
+format = "[$symbol($version )(\\(OTP $otp_version\\) )]($style)"
 
 [elm]
-symbol = "elm "
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [erlang]
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [fennel]
-symbol = "fnl "
+symbol = " "
+format = "[$symbol($version )]($style)"
+
+[fortran]
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [fossil_branch]
-symbol = "fossil "
+symbol = " "
 
 [gcloud]
-symbol = "gcp "
-
-[git_branch]
-# symbol = "git "
-symbol = ""
+symbol = "󱇶 "
 
 [gleam]
-symbol = "gleam "
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [golang]
-symbol = "go "
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [gradle]
-symbol = "gradle "
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [guix_shell]
-symbol = "guix "
+symbol = " "
 
 [haskell]
-symbol = "haskell "
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [haxe]
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [helm]
-symbol = "helm "
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [hg_branch]
-symbol = "hg "
+symbol = " "
 
 [java]
-symbol = "java "
+symbol = " "
 format = "[$symbol($version )]($style)"
 
+[jj_bookmark]
+symbol = " "
+
 [julia]
-symbol = "jl "
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [kotlin]
-symbol = "kt "
+symbol = " "
 format = "[$symbol($version )]($style)"
+
+[kubernetes]
+symbol = "󱃾 "
 
 [lua]
-symbol = "lua "
+symbol = " "
 format = "[$symbol($version )]($style)"
 
-[nodejs]
-symbol = "nodejs "
+[maven]
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [memory_usage]
-symbol = "memory "
+symbol = "󰍛 "
 
 [meson]
-symbol = "meson "
+symbol = "󰔷 "
+format = "[$symbol($version )]($style)"
+
+[mojo]
+symbol = "󰈸 "
 format = "[$symbol($version )]($style)"
 
 [nats]
-symbol = "nats "
+symbol = " "
+
+[netns]
+symbol = "󰛳 "
 
 [nim]
-symbol = "nim "
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [nix_shell]
-symbol = "nix "
+symbol = " "
 
-[ocaml]
-symbol = "ml "
-format = "[$symbol($version )(\\($switch_indicator$switch_name\\) )]($style)"
-
-[opa]
-symbol = "opa "
+[nodejs]
+symbol = " "
 format = "[$symbol($version )]($style)"
 
+[ocaml]
+symbol = " "
+format = "[$symbol($version )(\\($switch_indicator$switch_name\\) )]($style)"
+
+[odin]
+symbol = "󰟢 "
+format = "[$symbol($version )]($style)"
+
+[opa]
+symbol = " "
+format = "[$symbol($version )]($style)"
+
+[openstack]
+symbol = " "
+
 [os.symbols]
-AIX = "aix "
-Alpaquita = "alq "
-AlmaLinux = "alma "
-Alpine = "alp "
-Amazon = "amz "
-Android = "andr "
-Arch = "rch "
-Artix = "atx "
-Bluefin = "blfn "
-CachyOS = "cach "
-CentOS = "cent "
-Debian = "deb "
-DragonFly = "dfbsd "
-Emscripten = "emsc "
-EndeavourOS = "ndev "
-Fedora = "fed "
-FreeBSD = "fbsd "
-Garuda = "garu "
-Gentoo = "gent "
-HardenedBSD = "hbsd "
-Illumos = "lum "
-Kali = "kali "
-Linux = "lnx "
-Mabox = "mbox "
-Macos = "mac "
-Manjaro = "mjo "
-Mariner = "mrn "
-MidnightBSD = "mid "
-Mint = "mint "
-NetBSD = "nbsd "
-NixOS = "nix "
-Nobara = "nbra "
-OpenBSD = "obsd "
-OpenCloudOS = "ocos "
-openEuler = "oeul "
-openSUSE = "osuse "
-OracleLinux = "orac "
-Pop = "pop "
-Raspbian = "rasp "
-Redhat = "rhl "
-RedHatEnterprise = "rhel "
-RockyLinux = "rky "
-Redox = "redox "
-Solus = "sol "
-SUSE = "suse "
-Ubuntu = "ubnt "
-Ultramarine = "ultm "
-Unknown = "unk "
-Uos = "uos "
-Void = "void "
-Windows = "win "
+AIX = " "
+AlmaLinux = " "
+Alpaquita = " "
+Alpine = " "
+ALTLinux = " "
+Amazon = " "
+Android = " "
+AOSC = " "
+Arch = " "
+Artix = " "
+Bazzite = " "
+Bluefin = " "
+CachyOS = " "
+CentOS = " "
+Debian = " "
+DragonFly = " "
+Elementary = " "
+Emscripten = " "
+EndeavourOS = " "
+Fedora = " "
+FreeBSD = " "
+Garuda = " "
+Gentoo = " "
+HardenedBSD = "󰞌 "
+Hurd = " "
+Illumos = " "
+InstantOS = " "
+Ios = "󰀷 "
+Kali = " "
+KDENeon = " "
+Linux = " "
+Mabox = " "
+Macos = " "
+Manjaro = " "
+Mariner = " "
+MidnightBSD = " "
+Mint = " "
+NetBSD = " "
+NixOS = " "
+Nobara = " "
+OpenBSD = " "
+OpenCloudOS = " "
+openEuler = " "
+openSUSE = " "
+OracleLinux = "󰺡 "
+PikaOS = " "
+Pop = " "
+Raspbian = " "
+Redhat = "󱄛 "
+RedHatEnterprise = "󱄛 "
+Redox = "󰀘 "
+RockyLinux = " "
+Solus = " "
+SUSE = " "
+Ubuntu = " "
+Ultramarine = " "
+Unknown = " "
+Uos = " "
+Void = " "
+Windows = "󰍲 "
+Zorin = " "
 
 [package]
-symbol = "pkg "
+symbol = "󰏗 "
 
 [perl]
-symbol = "pl "
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [php]
-symbol = "php "
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [pijul_channel]
-symbol = "pijul "
+symbol = " "
 
 [pixi]
-symbol = "pixi "
+symbol = "󰏗 "
 
 [pulumi]
-symbol = "pulumi "
+symbol = " "
 format = "[$symbol$stack]($style) "
 
 [purescript]
-symbol = "purs "
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [python]
-symbol = "py "
+symbol = " "
 format = "[${symbol}${pyenv_prefix}(${version} )(\\($virtualenv\\) )]($style)"
 
 [quarto]
@@ -379,59 +438,72 @@ symbol = "quarto "
 format = "[$symbol($version )]($style)"
 
 [raku]
-symbol = "raku "
+symbol = "󱖊 "
 format = "[$symbol($version )]($style)"
 
 [red]
+symbol = "󱍼 "
 format = "[$symbol($version )]($style)"
 
 [rlang]
-symbol = "r "
+symbol = "󰟔 "
 format = "[$symbol($version )]($style)"
 
 [ruby]
-symbol = "rb "
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [rust]
-symbol = "rs "
+symbol = "󱘗 "
 format = "[$symbol($version )]($style)"
 
 [scala]
-symbol = "scala "
+symbol = " "
+format = "[$symbol($version )]($style)"
+
+[shlvl]
+symbol = "󰹍 "
+
+[singularity]
+symbol = " "
+
+[solidity]
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [spack]
-symbol = "spack "
-
-[solidity]
-symbol = "solidity "
-format = "[$symbol($version )]($style)"
+symbol = " "
 
 [status]
 symbol = "[x](bold red) "
 
 [sudo]
-symbol = "sudo "
+symbol = " "
 
 [swift]
-symbol = "swift "
-format = "[$symbol($version )]($style)"
-
-[typst]
-symbol = "typst "
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [terraform]
-symbol = "terraform "
+symbol = " "
 format = "[$symbol$workspace]($style) "
 
-[vlang]
+[typst]
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [vagrant]
+symbol = " "
+format = "[$symbol($version )]($style)"
+
+[vlang]
+symbol = " "
+format = "[$symbol($version )]($style)"
+
+[xmake]
+symbol = " "
 format = "[$symbol($version )]($style)"
 
 [zig]
-symbol = "zig "
+symbol = " "
 format = "[$symbol($version )]($style)"
