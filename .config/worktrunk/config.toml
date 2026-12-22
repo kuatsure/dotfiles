@@ -1,3 +1,4 @@
+skip-commit-generation-prompt = true
 # # User Configuration
 #
 # Create with `wt config create`. Values shown are defaults unless noted otherwise.
@@ -415,3 +416,19 @@
 # ## Hooks
 #
 # See `wt hook` (https://worktrunk.dev/hook/) for hook types, execution order, template variables, and examples. User hooks apply to all projects; project hooks (https://worktrunk.dev/config/#project-configuration) apply only to that repository.
+
+[merge]
+squash = false
+commit = false
+rebase = false
+ff = false
+remove = true
+verify = true
+
+[commit]
+stage = "none"
+
+[projects]
+
+[post-switch]
+herdr = 'herdr worktree open --cwd "{{ worktree_path }}" --path "{{ worktree_path }}"'

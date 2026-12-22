@@ -173,7 +173,7 @@ enter_accept = true
 search_mode = "fuzzy"
 
 ## Defaults to false. If enabled, when triggered after &&, || or |, Atuin will complete commands to chain rather than replace the current line.
-# command_chaining = false
+command_chaining = true
 
 ## This specifies the keymap on the startup of `atuin search`. If this is set
 ## to "auto", the startup keymap mode in the Atuin search is automatically
@@ -268,14 +268,12 @@ search_mode = "fuzzy"
 # strategy = "auto"
 
 [daemon]
-enabled = false
-autostart = false
 ## Enables using the daemon to sync.
-# enabled = false
+enabled = false
 
 ## Automatically start and manage the daemon when needed.
 ## Not compatible with `systemd_socket = true`.
-# autostart = false
+autostart = false
 
 ## How often the daemon should sync in seconds
 # sync_frequency = 300
