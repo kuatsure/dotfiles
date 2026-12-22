@@ -9,16 +9,7 @@ $singularity\
 $kubernetes\
 $directory\
 $vcsh\
-$fossil_branch\
-$fossil_metrics\
-$git_branch\
-$git_commit\
-$git_state\
-$git_metrics\
-$git_status\
-$hg_branch\
-$jj_bookmark\
-$pijul_channel\
+$vcs\
 $docker_context\
 $fill\
 $package\
@@ -133,6 +124,14 @@ vimcmd_symbol = "[<](bold green)"
 truncate_to_repo = false
 truncation_length = 0
 read_only = " ro"
+
+[vcs]
+order = ["git", "jj", "hg", "pijul", "fossil"]
+git_modules = "$git_branch$git_commit$git_state$git_metrics$git_status"
+jj_modules = "$jj_bookmark$jj_change$jj_metrics$jj_status"
+hg_modules = "$hg_branch$hg_state"
+pijul_modules = "$pijul_channel"
+fossil_modules = "$fossil_branch$fossil_metrics"
 
 [git_branch]
 symbol = ""
