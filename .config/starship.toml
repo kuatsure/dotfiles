@@ -147,6 +147,11 @@ diverged = "<>"
 renamed = "r"
 deleted = "x"
 
+[cmd_duration]
+min_time = 2000
+show_notifications = true
+min_time_to_notify = 60000
+
 [aws]
 symbol = " "
 
